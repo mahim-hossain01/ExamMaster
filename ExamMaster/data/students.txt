@@ -1,0 +1,1 @@
+STU001|Alice Rahman|alice@uni.edu|pass123|0|0.000000
