@@ -1,0 +1,10 @@
+# Build artifacts
+build/
+cmake-build-*/
+aqtinstall.log
+
+# IDE and editor files
+.vscode/
+.vs/
+*.user
+*.suo
