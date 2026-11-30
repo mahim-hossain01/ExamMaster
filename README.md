@@ -1,6 +1,7 @@
 # MCQ Master
 
-### A Desktop-Based MCQ Examination Management System
+### A Desktop-Based MCQ Examination Management System 
+
 
 **MCQ Master** is a desktop-based Multiple Choice Question (MCQ) Examination Management System developed as an academic mini project using **C++ and Object-Oriented Programming (OOP)**. The application provides a simple platform where administrators can manage questions and examinations, while students can participate in timed examinations and view their results.
 
