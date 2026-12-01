@@ -154,7 +154,7 @@ Allows administrators to configure the examination title and duration before stu
 
 <div align="center">
 
-<img src="docs/screenshots/examination.png" alt="Examination Settings" width="100%"/>
+<img src="ExamMaster/docs/screenshots/examination.png" alt="Examination Settings" width="100%"/>
 
 <p><em>Examination configuration and time limit settings.</em></p>
 
