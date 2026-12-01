@@ -114,7 +114,7 @@ MCQ Master features a modern dark-themed desktop interface with dedicated admini
 
 <div align="center">
 
-<img src="docs/screenshots/Login.png" alt="MCQ Master Login Interface" width="55%"/>
+<img src="ExamMaster/docs/screenshots/Login.png" alt="MCQ Master Login Interface" width="55%"/>
 
 <p><em>Login interface for administrators and students.</em></p>
 
