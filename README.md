@@ -1,4 +1,4 @@
- MCQ Master
+# MCQ Master
 
 MCQ Master is a beginner-friendly desktop multiple-choice examination management application developed using C++, Qt Quick (QML), and CMake. It demonstrates fundamental data structures in an examination workflow.
 
