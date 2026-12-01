@@ -1,5 +1,0 @@
-Q001|What does OOP stand for?|Object Oriented Programming|Only One Program|Open Object Process|Optional Output Param|1|10|OOP
-Q002|Which is NOT a data structure?|Array|Stack|Compiler|Queue|3|10|Data Structures
-Q003|What is a constructor in C++?|A function that destroys objects|A special function called when an object is created|A type of loop|A pointer type|2|10|C++ Basics
-Q004|What does 'virtual' keyword do in C++?|Makes a variable constant|Enables runtime polymorphism|Allocates heap memory|Creates a new thread|2|15|OOP
-Q005|Which data structure uses LIFO order?|Queue|Array|Stack|Linked List|3|10|Data Structures

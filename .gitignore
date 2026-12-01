@@ -1,5 +1,8 @@
 build/
+dist/
 out/
+*.exe
+*.zip
 *.user
 .vs/
 .vscode/

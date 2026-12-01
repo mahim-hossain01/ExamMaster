@@ -1,2 +1,0 @@
-ADM001|Prof. Hasan|hasan@uni.edu|admin123|Super Admin
-ADM002|Dr. Fatima|fatima@uni.edu|admin456|Moderator
