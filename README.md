@@ -1,125 +1,295 @@
-# MCQ Master
+﻿
+<div align="center">
 
-MCQ Master is a beginner-friendly desktop multiple-choice examination management application developed using C++, Qt Quick (QML), and CMake. It demonstrates fundamental data structures in an examination workflow.
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,100:2563EB&height=220&section=header&text=MCQ%20Master&fontSize=65&fontColor=FFFFFF&animation=fadeIn&desc=Desktop%20Examination%20Management%20System&descAlignY=72&descSize=18" width="100%" />
+
+![C++](https://img.shields.io/badge/C++-17-00599C?style=for-the-badge&logo=cplusplus)
+![Qt](https://img.shields.io/badge/Qt-6.5+-41CD52?style=for-the-badge&logo=qt&logoColor=white)
+![CMake](https://img.shields.io/badge/CMake-3.21+-064F8C?style=for-the-badge&logo=cmake)
+![Platform](https://img.shields.io/badge/Platform-Desktop-475569?style=for-the-badge)
+
+![Stars](https://img.shields.io/github/stars/mahim-hossain01/ExamMaster?style=flat-square)
+![Forks](https://img.shields.io/github/forks/mahim-hossain01/ExamMaster?style=flat-square)
+![Last Commit](https://img.shields.io/github/last-commit/mahim-hossain01/ExamMaster/mcq-master?style=flat-square)
+
+**A desktop examination system demonstrating the practical implementation of fundamental data structures.**
+
+[Overview](#overview) •
+[Features](#features) •
+[Data Structures](#data-structures) •
+[Architecture](#system-architecture) •
+[Installation](#installation)
+
+</div>
+
+---
+
+## Overview
+
+MCQ Master is an academic desktop application developed using C++ and Qt Quick (QML).
+
+The project demonstrates how fundamental data structures can be applied to a practical examination management system, including question management, examination navigation, answer restoration and result generation.
 
 ## Features
 
-### Administrator
-- Administrator login
-- Add, edit, and delete MCQ questions
-- Configure examination title and duration
-- View examination results
-
-### Student
-- Student login
-- Start an examination manually
-- Answer shuffled MCQ questions
-- Navigate between questions
-- Undo a previous answer change
-- Strict countdown timer and automatic submission
-- View examination results
+| Administrator | Student |
+| :--- | :--- |
+| Administrator login | Student login |
+| Add examination questions | Start an examination |
+| Edit and delete questions | Answer shuffled questions |
+| Configure examination settings | Navigate between questions |
+| Set examination duration | Undo previous answer changes |
+| View examination results | View examination results |
+| | Automatic submission on timeout |
 
 ## Data Structures
-- **Array:** Stores the questions selected for an examination and supports shuffling.
-- **Linked List:** Stores and manages the question bank, including insertion, search, update, and deletion.
-- **Stack:** Stores previous answer states so students can undo an answer change.
 
-## Coding Style
+The application implements three fundamental data structures.
 
-The C++ source follows a beginner-friendly class-based style based on the project's Array, Linked List, and Stack lab exercises. It uses clear variable names, traditional loops and conditions, separate header and implementation files, consistent four-space indentation, and explanatory comments before functions and important processing steps. The QML screens and CMake configuration also use consistent indentation and comments to describe their main sections.
+| Data Structure | Application | Operations |
+| :--- | :--- | :--- |
+| Array | Examination questions | Storage, access, shuffling |
+| Linked List | Question bank | Insertion, search, update, deletion |
+| Stack | Answer change history | Push, pop, undo |
 
-## Technology
-- C++17
-- Qt 6.5 or later (Qt Quick and Qt Quick Controls)
-- CMake 3.21 or later
-- MinGW GCC (use the compiler kit compatible with your Qt installation)
+### 01. Array
+
+Stores examination questions and supports indexed access and question shuffling.
+
+```mermaid
+flowchart LR
+    A["Q3 · Index 0"] --- B["Q1 · Index 1"]
+    B --- C["Q4 · Index 2"]
+    C --- D["Q2 · Index 3"]
+```
+
+### 02. Linked List
+
+Manages the question bank through connected nodes.
+
+```mermaid
+flowchart LR
+    H[Head] --> A[Question 1]
+    A --> B[Question 2]
+    B --> C[Question 3]
+    C --> N[NULL]
+```
+
+### 03. Stack
+
+Stores previous answer states and restores the most recent answer change using the Last In, First Out principle.
+
+```mermaid
+flowchart TD
+    T[Top] --> A[Latest Answer Change]
+    A --> B[Previous Answer Change]
+    B --> C[Earlier Answer Change]
+```
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    U[User] --> L[Login]
+    L --> A[Administrator]
+    L --> S[Student]
+
+    A --> Q[Question Management]
+    Q --> LL[Linked List]
+
+    S --> E[Examination]
+    E --> AR[Array]
+    E --> ST[Stack]
+    E --> R[Results]
+
+    LL --> J[JSON Storage]
+    R --> J
+```
+
+## Application Preview
+
+MCQ Master features a modern dark-themed desktop interface with dedicated administrator and student portals. The interface is designed to provide clear navigation and a streamlined examination experience.
+
+### Authentication
+
+<div align="center">
+
+<img src="docs/screenshots/Login.png" alt="MCQ Master Login Interface" width="55%"/>
+
+<p><em>Login interface for administrators and students.</em></p>
+
+</div>
+
+---
+
+### Administrator Portal
+
+#### Dashboard
+
+Provides an overview of the question bank, examination duration, recorded results, and quick access to administrative functions.
+
+<div align="center">
+
+<img src="docs/screenshots/admin-dashboard.png" alt="Administrator Dashboard" width="100%"/>
+
+<p><em>Administrator dashboard and examination overview.</em></p>
+
+</div>
+
+#### Question Management
+
+Allows administrators to add, edit, delete, and organise multiple-choice questions.
+
+<div align="center">
+
+<img src="docs/screenshots/question-management.png" alt="Question Management Interface" width="100%"/>
+
+<p><em>Question bank management with question options, correct answers, and editing controls.</em></p>
+
+</div>
+
+#### Examination Settings
+
+Allows administrators to configure the examination title and duration before students begin their examination.
+
+<div align="center">
+
+<img src="docs/screenshots/examination.png" alt="Examination Settings" width="100%"/>
+
+<p><em>Examination configuration and time limit settings.</em></p>
+
+</div>
+
+---
+
+### Student Portal
+
+#### Student Dashboard
+
+Displays the available examination, total questions, allocated time, and options to start the examination or view results.
+
+<div align="center">
+
+<img src="docs/screenshots/student-dashboard.png" alt="Student Dashboard" width="100%"/>
+
+<p><em>Student portal with examination information and start controls.</em></p>
+
+</div>
+
+#### Examination Results
+
+Displays examination marks, correct answers, percentage, pass or fail status, and recorded examination history.
+
+<div align="center">
+
+<img src="docs/screenshots/result.png" alt="Examination Results" width="100%"/>
+
+<p><em>Examination result showing marks, accuracy, and completion status.</em></p>
+
+</div>
+
+---
+
+## Technology Stack
+
+| Technology | Purpose |
+| :--- | :--- |
+| C++17 | Core application logic |
+| Qt Quick / QML | Desktop user interface |
+| CMake | Build configuration |
+| JSON | Local data storage |
+| MinGW GCC | C++ compilation |
 
 ## Project Structure
 
 ```text
-MCQ-Master/
-├── main.cpp
-├── CMakeLists.txt
-├── src/
-│   ├── Array.cpp
-│   ├── LinkedList.cpp
-│   ├── Stack.cpp
-│   ├── Question.cpp
-│   ├── Exam.cpp
-│   └── Result.cpp
-├── include/
-│   ├── Array.h
-│   ├── LinkedList.h
-│   ├── Stack.h
-│   ├── Question.h
-│   ├── Exam.h
-│   └── Result.h
-├── qml/
-│   ├── Main.qml
-│   ├── Login.qml
-│   ├── AdminDashboard.qml
-│   ├── StudentDashboard.qml
-│   ├── QuestionManagement.qml
-│   ├── ExamManagement.qml
-│   ├── Examination.qml
-│   └── Result.qml
-├── resources/
-│   ├── images/
-│   └── icons/
-├── data/
-│   ├── questions.json
-│   ├── exam.json
-│   └── results.json
-└── README.md
+ExamMaster/
+├── src/           # C++ implementation
+├── include/       # C++ header files
+├── qml/           # User interface
+├── resources/     # Images and icons
+├── data/          # JSON data files
+├── main.cpp       # Application entry point
+├── CMakeLists.txt # Build configuration
+└── README.md      # Project documentation
 ```
 
-## Demo Accounts
+## Installation
 
-| Role | Username | Password |
-|---|---|---|
-| Administrator | `admin` | `admin123` |
-| Student | `student` | `student123` |
+### Prerequisites
 
-These credentials are hard-coded for academic demonstration only and are not suitable for production use.
+- Qt 6.5 or later
+- CMake 3.21 or later
+- Compatible C++ compiler
+- Git
 
-## Build Instructions
+### Clone the Repository
 
-Install Qt 6.5 or later with Qt Quick, Qt Quick Controls, and a matching MinGW kit. Install CMake 3.21 or later.
+```bash
+git clone -b mcq-master https://github.com/mahim-hossain01/ExamMaster.git
+cd ExamMaster
+```
 
-Open a terminal in the project root:
+### Build the Application
 
 ```bash
 cmake -S . -B build -DCMAKE_PREFIX_PATH="C:/Qt/6.x.x/mingw_64"
 cmake --build build --config Debug
 ```
 
-Replace the example Qt path with the actual Qt installation path. Run `appMCQMaster.exe` from the build output directory. If Qt platform plugins are not found, run from the Qt kit environment or deploy the required Qt runtime files.
+Replace the example Qt path with your actual installation path.
 
-## Data Storage
+## Examination Workflow
 
-The application stores questions, examination settings, and results in JSON files under the application's `data` directory. When the question file is empty, five sample questions are created on first launch.
-
-## Examination Rules
-
-- Students start the examination manually.
-- Questions are shuffled at the beginning of each attempt.
-- The strict countdown starts with the examination.
-- The application submits automatically when the timer expires.
-- Students can navigate between questions.
-- When an already selected answer is changed, the previous answer is stored in the Stack. The **Undo Answer Change** control restores the previous answer.
+```mermaid
+flowchart LR
+    A[Login] --> B[Start Exam]
+    B --> C[Shuffle Questions]
+    C --> D[Answer Questions]
+    D --> E[Submit]
+    E --> F[View Results]
+```
 
 ## Scope and Limitations
 
-This is a beginner-level academic mini-project. The current version uses local JSON storage, one configured examination, four options per question, hard-coded demonstration accounts, and a maximum capacity of 100 questions per examination.
+<details>
+<summary>View current project limitations</summary>
 
-It does not provide production-grade authentication, multi-user networking, encrypted storage, or database-backed access control.
+- Local JSON-based storage.
+- One configured examination.
+- Four options per question.
+- Maximum capacity of 100 questions per examination.
+- Demonstration-based authentication.
+- No multi-user networking.
+
+</details>
 
 ## Future Improvements
-- Database integration
-- Secure authentication
-- Multiple examination schedules
-- More detailed result reports
-- Question import and export
 
-## License
-For academic and educational use.
+- [ ] Database integration
+- [ ] Secure authentication
+- [ ] Multiple examination schedules
+- [ ] Detailed result reporting
+- [ ] Question import and export
+
+## Academic Purpose
+
+This project was developed to demonstrate practical knowledge of:
+
+- Fundamental data structures
+- Object-oriented programming
+- Desktop application development
+- Algorithm implementation
+- Software organisation
+
+---
+
+<div align="center">
+
+**MCQ Master**
+
+*Connecting data structure concepts with practical software development.*
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,100:2563EB&height=100&section=footer" width="100%" />
+
+</div>
