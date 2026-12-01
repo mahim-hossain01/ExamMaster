@@ -211,6 +211,11 @@ public:
             return false;
         }
 
+        // Reset ID Counter if the Question Bank is Empty
+        if (questionBank.countQuestions() == 0) {
+            nextQuestionId = 1;
+        }
+
         // Create a New Question Object
         Question question;
         question.id = nextQuestionId++;
@@ -284,6 +289,9 @@ public:
 
         // Delete the Question and Save the Updated List
         if (questionBank.deleteQuestion(id)) {
+            if (questionBank.countQuestions() == 0) {
+                nextQuestionId = 1;
+            }
             saveQuestions();
             emit questionsChanged();
         }
@@ -300,6 +308,9 @@ public:
         }
 
         if (deletedAny) {
+            if (questionBank.countQuestions() == 0) {
+                nextQuestionId = 1;
+            }
             saveQuestions();
             emit questionsChanged();
         }
