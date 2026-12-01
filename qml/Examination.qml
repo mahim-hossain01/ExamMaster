@@ -138,6 +138,28 @@ Page {
                     border.width: 1
                     border.color: Theme.borderSubtle
 
+                    // Cooldown Timer Prevents Trackpad Inertia from Skipping Multiple Questions
+                    Timer {
+                        id: scrollCooldown
+                        interval: 180
+                        repeat: false
+                    }
+
+                    // Scroll Up for Previous Question, Scroll Down for Next Question
+                    WheelHandler {
+                        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+                        onWheel: function(event) {
+                            if (scrollCooldown.running) return
+                            if (event.angleDelta.y < 0) {
+                                app.nextQuestion()
+                                scrollCooldown.start()
+                            } else if (event.angleDelta.y > 0) {
+                                app.previousQuestion()
+                                scrollCooldown.start()
+                            }
+                        }
+                    }
+
                     ColumnLayout {
                         anchors.fill: parent
                         anchors.margins: Theme.spaceLG
