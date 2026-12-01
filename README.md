@@ -1,169 +1,125 @@
 # MCQ Master
 
-### A Desktop-Based MCQ Examination Management System 
-
-
-**MCQ Master** is a desktop-based Multiple Choice Question (MCQ) Examination Management System developed as an academic mini project using **C++ and Object-Oriented Programming (OOP)**. The application provides a simple platform where administrators can manage questions and examinations, while students can participate in timed examinations and view their results.
-
-The project integrates fundamental Data Structures with practical application features to demonstrate their real-world use in software development.
-
----
-
-## Project Objectives
-
-The main objectives of this project are:
-
-- To develop a desktop-based MCQ examination management application.
-- To implement Object-Oriented Programming concepts using C++.
-- To demonstrate practical applications of fundamental Data Structures.
-- To provide separate interfaces for administrators and students.
-- To implement examination management, answer processing, and automatic result calculation.
-- To develop a modern and user-friendly graphical interface.
+MCQ Master is a beginner-friendly desktop multiple-choice examination management application developed using C++, Qt Quick (QML), and CMake. It demonstrates fundamental data structures in an examination workflow.
 
 ## Features
 
-### Admin Panel
-- Secure administrator login.
-- Add, update, delete, and search MCQ questions.
-- Create and manage examinations.
-- Manually select questions for each examination.
-- Configure examination duration and marking system.
-- View student examination results.
+### Administrator
+- Administrator login
+- Add, edit, and delete MCQ questions
+- Configure examination title and duration
+- View examination results
 
-### Student Panel
-- Student registration and login.
-- View available examinations.
-- Participate in timed MCQ examinations.
-- Navigate between questions.
-- Select and change answers.
-- Undo previous answer changes.
-- Automatic examination submission when time expires.
-- View examination results and history.
+### Student
+- Student login
+- Start an examination manually
+- Answer shuffled MCQ questions
+- Navigate between questions
+- Undo a previous answer change
+- Strict countdown timer and automatic submission
+- View examination results
 
-### Examination System
-- Manually selected examination questions.
-- Shuffled question order.
-- Strict countdown timer.
-- Automatic submission after time expiration.
-- Automatic answer evaluation.
-- Positive and negative marking system.
+## Data Structures
+- **Array:** Stores the questions selected for an examination and supports shuffling.
+- **Linked List:** Stores and manages the question bank, including insertion, search, update, and deletion.
+- **Stack:** Stores previous answer states so students can undo an answer change.
 
-## Data Structures Used
+## Coding Style
 
-This project implements three fundamental Data Structures using C++.
+The C++ source follows a beginner-friendly class-based style based on the project's Array, Linked List, and Stack lab exercises. It uses clear variable names, traditional loops and conditions, separate header and implementation files, consistent four-space indentation, and explanatory comments before functions and important processing steps. The QML screens and CMake configuration also use consistent indentation and comments to describe their main sections.
 
-| Data Structure | Application | Purpose |
-|---|---|---|
-| Array | Examination System | Store and manage student answers. |
-| Linked List | Question Management | Store, search, insert, update, and delete MCQ questions. |
-| Stack | Answer Management | Maintain answer history and support undo operations. |
-
-These data structures are implemented to demonstrate their practical applications within the examination system.
-
-## Object-Oriented Programming Concepts
-
-The project demonstrates the following OOP concepts:
-
-- **Encapsulation:** Managing class data through private members and public methods.
-- **Inheritance:** Reusing common properties and behaviors through class inheritance.
-- **Polymorphism:** Implementing different behaviors through common interfaces.
-- **Abstraction:** Hiding implementation details and exposing essential functionality.
-- **Classes and Objects:** Organizing application components into reusable classes.
-
-## Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| C++17 | Core programming language |
-| Qt Quick / QML | Desktop graphical user interface |
-| Qt 6 | Application framework |
-| MinGW GCC | C++ compiler |
-| Visual Studio Code | Development environment |
-| CMake | Build configuration |
-| Text Files | Local data storage |
-
-**Database:** Not used. Application data is stored locally using text files.
-
-## User Interface
-
-The application follows a modern desktop UI design with a soft lavender and pink gradient, glassmorphism-style components, rounded cards, and smooth animations.
-
-The interface provides separate dashboards for administrators and students to ensure simple navigation and usability.
+## Technology
+- C++17
+- Qt 6.5 or later (Qt Quick and Qt Quick Controls)
+- CMake 3.21 or later
+- MinGW GCC (use the compiler kit compatible with your Qt installation)
 
 ## Project Structure
 
 ```text
 MCQ-Master/
-│
-├── CMakeLists.txt
-├── README.md
 ├── main.cpp
-│
-├── include/
-│   ├── domain/
-│   ├── structures/
-│   ├── services/
-│   └── controllers/
-│
+├── CMakeLists.txt
 ├── src/
-│   ├── domain/
-│   ├── structures/
-│   ├── services/
-│   └── controllers/
-│
+│   ├── Array.cpp
+│   ├── LinkedList.cpp
+│   ├── Stack.cpp
+│   ├── Question.cpp
+│   ├── Exam.cpp
+│   └── Result.cpp
+├── include/
+│   ├── Array.h
+│   ├── LinkedList.h
+│   ├── Stack.h
+│   ├── Question.h
+│   ├── Exam.h
+│   └── Result.h
 ├── qml/
-│   ├── components/
-│   ├── pages/
-│   └── assets/
-│
+│   ├── Main.qml
+│   ├── Login.qml
+│   ├── AdminDashboard.qml
+│   ├── StudentDashboard.qml
+│   ├── QuestionManagement.qml
+│   ├── ExamManagement.qml
+│   ├── Examination.qml
+│   └── Result.qml
+├── resources/
+│   ├── images/
+│   └── icons/
 ├── data/
-│   ├── students.txt
-│   ├── questions.txt
-│   ├── exams.txt
-│   └── results.txt
-│
-└── docs/
+│   ├── questions.json
+│   ├── exam.json
+│   └── results.json
+└── README.md
 ```
 
-*Note: The directory structure represents the proposed project organization.*
+## Demo Accounts
 
-## Development Environment
+| Role | Username | Password |
+|---|---|---|
+| Administrator | `admin` | `admin123` |
+| Student | `student` | `student123` |
 
-The project is intended to be developed and compiled using:
+These credentials are hard-coded for academic demonstration only and are not suitable for production use.
 
-- Visual Studio Code
-- Qt 6 with a compatible MinGW kit
-- MinGW GCC
-- CMake
+## Build Instructions
 
-## Academic Significance
+Install Qt 6.5 or later with Qt Quick, Qt Quick Controls, and a matching MinGW kit. Install CMake 3.21 or later.
 
-MCQ Master demonstrates how fundamental programming concepts and data structures can be integrated into a practical desktop application. Through this project, the implementation of arrays, linked lists, and stacks can be understood in the context of question management and examination processing.
+Open a terminal in the project root:
 
-It also provides practical experience in software design, class organization, file handling, and graphical user interface development.
+```bash
+cmake -S . -B build -DCMAKE_PREFIX_PATH="C:/Qt/6.x.x/mingw_64"
+cmake --build build --config Debug
+```
+
+Replace the example Qt path with the actual Qt installation path. Run `appMCQMaster.exe` from the build output directory. If Qt platform plugins are not found, run from the Qt kit environment or deploy the required Qt runtime files.
+
+## Data Storage
+
+The application stores questions, examination settings, and results in JSON files under the application's `data` directory. When the question file is empty, five sample questions are created on first launch.
+
+## Examination Rules
+
+- Students start the examination manually.
+- Questions are shuffled at the beginning of each attempt.
+- The strict countdown starts with the examination.
+- The application submits automatically when the timer expires.
+- Students can navigate between questions.
+- When an already selected answer is changed, the previous answer is stored in the Stack. The **Undo Answer Change** control restores the previous answer.
+
+## Scope and Limitations
+
+This is a beginner-level academic mini-project. The current version uses local JSON storage, one configured examination, four options per question, hard-coded demonstration accounts, and a maximum capacity of 100 questions per examination.
+
+It does not provide production-grade authentication, multi-user networking, encrypted storage, or database-backed access control.
 
 ## Future Improvements
+- Database integration
+- Secure authentication
+- Multiple examination schedules
+- More detailed result reports
+- Question import and export
 
-Possible future improvements include:
-
-- Additional examination management features.
-- Improved result analysis.
-- Exporting examination results.
-- Additional question types.
-- Enhanced user interface and accessibility.
-
-## Project Information
-
-| Information | Details |
-|---|---|
-| Project Name | MCQ Master |
-| Project Type | Academic Mini Project |
-| Programming Language | C++17 |
-| Interface Framework | Qt Quick / QML |
-| Development Environment | VS Code + MinGW GCC |
-| Storage System | Local Text Files |
-| Database | None |
-
----
-
-**MCQ Master — A practical implementation of C++ OOP and fundamental Data Structures.**
+## License
+For academic and educational use.

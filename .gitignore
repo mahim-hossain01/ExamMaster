@@ -1,1 +1,6 @@
-MCQ_Master_Antigravity_Docs/
+build/
+out/
+*.user
+.vs/
+.vscode/
+CMakeUserPresets.json
