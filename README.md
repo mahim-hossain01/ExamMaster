@@ -130,7 +130,7 @@ Provides an overview of the question bank, examination duration, recorded result
 
 <div align="center">
 
-<img src="docs/screenshots/admin-dashboard.png" alt="Administrator Dashboard" width="100%"/>
+<img src="ExamMaster/docs/screenshots/admin-dashboard.png" alt="Administrator Dashboard" width="100%"/>
 
 <p><em>Administrator dashboard and examination overview.</em></p>
 
