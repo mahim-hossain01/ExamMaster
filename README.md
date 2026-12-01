@@ -142,7 +142,7 @@ Allows administrators to add, edit, delete, and organise multiple-choice questio
 
 <div align="center">
 
-<img src="docs/screenshots/question-management.png" alt="Question Management Interface" width="100%"/>
+<img src="ExamMaster/docs/screenshots/question-management.png" alt="Question Management Interface" width="100%"/>
 
 <p><em>Question bank management with question options, correct answers, and editing controls.</em></p>
 
