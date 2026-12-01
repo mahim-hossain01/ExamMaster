@@ -170,7 +170,7 @@ Displays the available examination, total questions, allocated time, and options
 
 <div align="center">
 
-<img src="docs/screenshots/student-dashboard.png" alt="Student Dashboard" width="100%"/>
+<img src="ExamMaster/docs/screenshots/student-dashboard.png" alt="Student Dashboard" width="100%"/>
 
 <p><em>Student portal with examination information and start controls.</em></p>
 
@@ -182,7 +182,7 @@ Displays examination marks, correct answers, percentage, pass or fail status, an
 
 <div align="center">
 
-<img src="docs/screenshots/result.png" alt="Examination Results" width="100%"/>
+<img src="ExamMaster/docs/screenshots/result.png" alt="Examination Results" width="100%"/>
 
 <p><em>Examination result showing marks, accuracy, and completion status.</em></p>
 
